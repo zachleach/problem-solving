@@ -8,34 +8,26 @@ with open("3.input") as f:
     matrix = [line for line in file_content.splitlines()]
 
 # 141 => 140 * 141 * 281 / 6 => 924,490
-# doable brute force just check the corners of every possible square
+# doable brute force: just check the corners of every possible square
 
-for square_size in range(0, 141):
-    square_count = (141 - square_size + 1) ** 2
-    for i in range(0, 1
+count = 0
+for square_size in range(2, 141):
+    squares_per_row = 141 - square_size + 1
+    total_squares_this_size_in_matrix = squares_per_row ** 2
 
-
-'''
-for square_size in range(0, 141):
-	square_count = (141 - square_size + 1) ** 2		# e.g., 5 maximum with square size 3 means 3 checks per line horizontal and 3 checks d
-	for i in range(0, 141 - square_size)
-
-
-
-e.g., 
-get_corners(2, 0, 3) -> [(0, 0), (0, 1), (1, 0), (1, 1)]
-get_corners(2, 1, 3) -> [(0, 1), (0, 2), (1, 1), (1, 2)]
-get_corners(2, 0, 3) -> [(1, 0), (1, 1), (2, 0), (2, 1)]
-get_corners(2, 3, 3) -> [(1, 1), (1, 2), (2, 1), (2, 2)]
-
-you're just getting a square but like shift the origin
-
-
-for (dy, dx) in [(0, 0), (0, n), (n, 0), (n, n)]:
-	y, x = yy + dy, xx + dx
+    for square_id in range(0, total_squares_this_size_in_matrix):
+        row = square_id // squares_per_row
+        col = square_id % squares_per_row
+        offset = square_size - 1
+        coords = [(row, col), (row, col + offset), (row + offset, col), (row + offset, col + offset)] 
+        flag = True
+        for (y, x) in coords:
+            if matrix[y][x] != '#':
+                flag = False
+                break
+        count += flag
+    
+print(count)
 
 
-def get_corners(square_size, square_num, max_size)
-	
-'''
 
