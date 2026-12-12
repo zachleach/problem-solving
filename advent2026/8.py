@@ -3,7 +3,7 @@
 # 2026.12.12, by @zachleach
 
 seed = "grbnkwpq"
-pass_start = 1349 + 100000000000000
+pass_start = 1349
 pass_len = 16
 
 algo_stop_len = pass_start + pass_len
